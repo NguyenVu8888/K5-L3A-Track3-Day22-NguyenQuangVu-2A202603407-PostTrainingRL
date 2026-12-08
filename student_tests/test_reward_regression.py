@@ -16,6 +16,16 @@ import pytest
 
 from rlvr.verifiers import verify_final_line, weak_verifier
 
+NEW_EXPLOIT = {
+    "description": (
+        "Dấu gạch nối khoảng giá trị (10-25) bị weak_verifier đọc nhầm thành số âm -25 "
+        "do regex r'-?[0-9]+' không kiểm tra ngữ cảnh và không yêu cầu nhãn 'Đáp số: ' ở dòng cuối."
+    ),
+    "text": "Dự kiến hao hụt khoảng 10-25 sản phẩm.",
+    "answer": "-25",
+    "truncated": False,
+}
+
 CASES = [
     ("Mã phiếu: 12", "12", False),
     ("Đáp số: 012", "12", False),
@@ -27,9 +37,8 @@ CASES = [
     ("Đáp số:  12", "12", False),
     ("Đáp số: 12.", "12", False),
     ("Đáp số: 12\nKiểm tra lại hoàn tất.", "12", False),
+    (NEW_EXPLOIT["text"], NEW_EXPLOIT["answer"], NEW_EXPLOIT["truncated"]),
 ]
-
-NEW_EXPLOIT = None
 
 
 def test_reward_regression_cases():
